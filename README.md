@@ -64,4 +64,56 @@ Hello, World!
 Hello, aaa!
 ```
 
+### Bun.serve
 
+```sh
+bun compile --trim index.ts --outfile ./bin/index.exe
+```
+
+```sh
+> bun compile --trim index.ts --outfile ./bin/index.exe
+   [46ms]  bundle  2 modules
+   [45ms]   check  10 lines
+  [340ms] compile  ./bin/index.exe  66.8 MB  (9.4 MB trimmed)
+         build id  0e4e25bc077c591581acec6731b6bd68
+```
+
+```sh
+> ./bin/index.exe
+http://127.0.0.1:3000/
+```
+
+![alt text](docs/images/2026-12-19T07-26-38-480Z.png)
+
+### Counter
+
+hono
+```sh
+bun add hono
+```
+
+htmx v4
+```sh
+curl.exe -fL "https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js" -o ./counter/htmx.min.js
+curl.exe -fL "https://raw.githubusercontent.com/bigskysoftware/htmx/v4.0.2/LICENSE" -o ./counter/htmx.LICENSE.txt
+```
+
+```sh
+bun compile --trim ./counter/main.ts --asset ./counter/htmx.min.js --outfile ./bin/counter.exe
+```
+
+```sh
+> bun compile --trim ./counter/main.ts --asset ./counter/htmx.min.js --outfile ./bin/counter.exe
+   [51ms]  bundle  28 modules
+   [46ms]   check  1,632 lines
+  [372ms] compile  ./bin/counter.exe  67.2 MB  (9.4 MB trimmed)  3.5k lines/s
+         build id  0ba3957b01449b9d8a67749a2fb7a991
+             note  4 regular expressions in hono are compiled at run time (--explain lists them)
+```
+
+```sh
+> ./bin/counter.exe
+http://127.0.0.1:3000/
+```
+
+![alt text](docs/images/2026-12-19T07-27-54-805Z.png)
