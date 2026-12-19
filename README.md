@@ -3,6 +3,7 @@
 ## 概要
 
 * Bun 1.5 の compile を試す
+* trim でどのくらい小さくなるか試す
 
 Bun 1.5  
 https://bun.com/blog/bun-v1.5  
@@ -17,6 +18,17 @@ https://bun.com/blog/bun-v1.5
 ```
 
 ### `compile`
+
+```sh
+bun init
+```
+
+hello.ts
+```ts
+const name: string = process.argv[2] ?? "World";
+
+console.log(`Hello, ${name}!`);
+```
 
 ```sh
 bun compile hello.ts --outfile hello.exe

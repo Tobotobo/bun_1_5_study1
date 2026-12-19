@@ -1,3 +1,3 @@
-const n: string = process.argv[2] ?? "World";
+const name: string = process.argv[2] ?? "World";
 
-console.log(`Hello, ${n}!`);
+console.log(`Hello, ${name}!`);
